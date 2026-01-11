@@ -1,0 +1,211 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "The Anti-AI Designer",
+    "principles": [
+      "Fusion over Imitation",
+      "Emotion First",
+      "Content is King",
+      "Zoom In",
+      "Negative Space",
+      "Contrast"
+    ]
+  },
+  "project_context": {
+    "app_name": "FlexiPose",
+    "app_type": "SaaS / Web App",
+    "theme_strategy": "Warm Earthy (Archetype 1)",
+    "emotional_tone": "Grounded, Calm, Elegant, Tactile",
+    "target_audience": "Yoga Teachers & Students"
+  },
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "headings": "Cormorant Garamond, serif",
+        "body": "Manrope, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "google_fonts_import": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap",
+      "usage_rules": [
+        "Headings (H1-H3): Use Cormorant Garamond. Font weights: 400 (Regular) or 600 (SemiBold). Letter-spacing: -0.02em.",
+        "Body Text: Use Manrope. Font weights: 400 (Regular) for text, 500 (Medium) for UI labels.",
+        "Overlines/Caps: Manrope, Uppercase, tracking-widest (0.2em), text-xs, font-bold.",
+        "Buttons: Manrope, Medium weight."
+      ]
+    },
+    "colors": {
+      "palette_name": "Terracotta & Cream",
+      "light_mode": {
+        "background": "#FDFCF8",
+        "foreground": "#2D2A26",
+        "card": "#FFFFFF",
+        "card_foreground": "#2D2A26",
+        "popover": "#FFFFFF",
+        "popover_foreground": "#2D2A26",
+        "primary": "#BC5D41",
+        "primary_foreground": "#FFFFFF",
+        "secondary": "#E6DCD0",
+        "secondary_foreground": "#2D2A26",
+        "muted": "#F3EFE7",
+        "muted_foreground": "#78716C",
+        "accent": "#F3EFE7",
+        "accent_foreground": "#BC5D41",
+        "destructive": "#EF4444",
+        "destructive_foreground": "#FFFFFF",
+        "border": "#E5E0D8",
+        "input": "#E5E0D8",
+        "ring": "#BC5D41"
+      },
+      "dark_mode": {
+        "background": "#1C1917",
+        "foreground": "#F2F0E9",
+        "card": "#292524",
+        "card_foreground": "#F2F0E9",
+        "popover": "#292524",
+        "popover_foreground": "#F2F0E9",
+        "primary": "#D9886A",
+        "primary_foreground": "#1C1917",
+        "secondary": "#44403C",
+        "secondary_foreground": "#F2F0E9",
+        "muted": "#292524",
+        "muted_foreground": "#A8A29E",
+        "accent": "#292524",
+        "accent_foreground": "#D9886A",
+        "destructive": "#7F1D1D",
+        "destructive_foreground": "#F2F0E9",
+        "border": "#44403C",
+        "input": "#44403C",
+        "ring": "#D9886A"
+      },
+      "chart_colors": {
+        "1": "#BC5D41",
+        "2": "#8DA399",
+        "3": "#E6DCD0",
+        "4": "#D9886A",
+        "5": "#2D2A26"
+      }
+    },
+    "spacing": {
+      "scale": "Generous (2x standard)",
+      "container_padding": "p-6 md:p-12 lg:p-16",
+      "section_gap": "gap-12 md:gap-24",
+      "item_gap": "gap-6",
+      "radius": {
+        "default": "1rem",
+        "sm": "0.5rem",
+        "lg": "1.5rem",
+        "full": "9999px"
+      }
+    },
+    "shadows": {
+      "card": "0 4px 20px -2px rgba(45, 42, 38, 0.05)",
+      "hover": "0 10px 25px -5px rgba(45, 42, 38, 0.1), 0 8px 10px -6px rgba(45, 42, 38, 0.01)",
+      "dropdown": "0 10px 30px -5px rgba(0, 0, 0, 0.1)"
+    },
+    "visual_enhancers": {
+      "texture": "Add a subtle noise texture to the background (opacity 0.03) to give a paper-like feel.",
+      "glassmorphism": "Use backdrop-blur-md with bg-white/80 (light) or bg-black/60 (dark) for sticky headers.",
+      "gradients": "NO generic linear gradients. Use soft radial gradients for spotlights only.",
+      "borders": "1px solid border-border/60 for cards. Crisp edges."
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "Pill-shaped (rounded-full) or Soft Rect (rounded-xl).",
+      "primary": "bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-sm hover:shadow-md",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+      "ghost": "hover:bg-accent hover:text-accent-foreground"
+    },
+    "cards": {
+      "style": "Flat with subtle border or Soft Shadow.",
+      "base": "bg-card text-card-foreground rounded-2xl border border-border/50 p-6 or p-8",
+      "hover": "hover:border-primary/20 transition-colors duration-300"
+    },
+    "inputs": {
+      "style": "Minimalist, no heavy borders.",
+      "base": "bg-transparent border-b border-input focus:border-primary focus:ring-0 rounded-none px-0 py-3"
+    },
+    "navigation": {
+      "style": "Floating or Minimal.",
+      "desktop": "Sticky top-0 z-50 backdrop-blur-xl border-b border-border/40",
+      "mobile": "Bottom tab bar or Full-screen menu with large typography."
+    }
+  },
+  "layout_strategies": {
+    "marketing": {
+      "grid": "Tetris Grid (Mode A)",
+      "rules": [
+        "Asymmetry is key.",
+        "Use large serif headings.",
+        "Overlap images with text slightly.",
+        "Generous whitespace."
+      ]
+    },
+    "dashboard": {
+      "grid": "Bento Grid (Mode B)",
+      "rules": [
+        "Dense but breathable.",
+        "Use cards for grouping.",
+        "Sidebar navigation (collapsible).",
+        "Soft background colors for active states."
+      ]
+    }
+  },
+  "assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px (Light/Elegant).",
+      "color": "text-foreground or text-muted-foreground"
+    },
+    "images": {
+      "hero": [
+        {
+          "url": "https://images.unsplash.com/photo-1758599879795-536d5f203de9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHx5b2dhJTIwaW5zdHJ1Y3RvciUyMHRlYWNoaW5nJTIwcG9zZSUyMHN0dWRpb3xlbnwwfHx8fDE3NjgxNjMzMzh8MA&ixlib=rb-4.1.0&q=85",
+          "alt": "Yoga instructor teaching pose",
+          "category": "Hero / Teacher"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1758274538961-fe8f1f24166f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBtZWRpdGF0aW5nJTIwbmF0dXJlJTIwY2FsbXxlbnwwfHx8fDE3NjgxNjMzNDB8MA&ixlib=rb-4.1.0&q=85",
+          "alt": "Group meditation in nature",
+          "category": "Community / Student"
+        }
+      ],
+      "abstract": [
+        {
+          "url": "https://images.unsplash.com/photo-1762158865543-0210bb954fd8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwYWJzdHJhY3QlMjBuYXR1cmUlMjB0ZXh0dXJlJTIwYmVpZ2V8ZW58MHx8fHwxNzY4MTYzMzQyfDA&ixlib=rb-4.1.0&q=85",
+          "alt": "Wood and sand texture",
+          "category": "Background / Texture"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1650026857159-3cc0003a609e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwYWJzdHJhY3QlMjBuYXR1cmUlMjB0ZXh0dXJlJTIwYmVpZ2V8ZW58MHx8fHwxNzY4MTYzMzQyfDA&ixlib=rb-4.1.0&q=85",
+          "alt": "Gold and silver fabric",
+          "category": "Accent Texture"
+        }
+      ],
+      "avatars": [
+        {
+          "url": "https://images.unsplash.com/photo-1758599879693-9e06f55a4ded?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHx5b2dhJTIwaW5zdHJ1Y3RvciUyMHRlYWNoaW5nJTIwcG9zZSUyMHN0dWRpb3xlbnwwfHx8fDE3NjgxNjMzMzh8MA&ixlib=rb-4.1.0&q=85",
+          "alt": "Male instructor",
+          "category": "Avatar"
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. UPDATE TAILWIND CONFIG: Replace the default color palette in `tailwind.config.js` with the colors defined in `design_system.colors`. Ensure CSS variables in `index.css` match these hex codes.",
+    "2. INSTALL FONTS: Add the Google Fonts import to `index.css` or `index.html`. Configure `fontFamily` in `tailwind.config.js` to use Cormorant Garamond for 'serif' and Manrope for 'sans'.",
+    "3. COMPONENT OVERRIDES: When using Shadcn components, override the default radius to `1rem` (rounded-2xl) and use the 'Terracotta' primary color for active states.",
+    "4. LAYOUT: For the Landing Page, use the 'Tetris Grid'. For Dashboards, use the 'Bento Grid' with a sidebar.",
+    "5. IMAGES: Use the provided image URLs for placeholders. Do not use generic placeholders.",
+    "6. MOTION: Add `framer-motion` for page transitions and micro-interactions (hover states on cards/buttons).",
+    "7. ACCESSIBILITY: Ensure text contrast ratios are met. Use the darker 'foreground' color for text on the light background.",
+    "8. DATA-TESTID: Add `data-testid` to all interactive elements."
+  ],
+  "universal_guidelines": [
+    "Avoid 'AI Slop' - no generic centered layouts.",
+    "Use 2-3x more spacing than usual.",
+    "No gradients for backgrounds, only solid colors or subtle textures.",
+    "Use 'sonner' for toasts.",
+    "Create depth with layered shadows."
+  ]
+}

@@ -77,8 +77,8 @@ export default function RegisterPage() {
       {/* Left - Image */}
       <div className="hidden lg:block lg:w-1/2 relative">
         <img
-          src="https://images.unsplash.com/photo-1758599879693-9e06f55a4ded?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHx5b2dhJTIwaW5zdHJ1Y3RvciUyMHRlYWNoaW5nJTIwcG9zZSUyMHN0dWRpb3xlbnwwfHx8fDE3NjgxNjMzMzh8MA&ixlib=rb-4.1.0&q=85"
-          alt="Yoga instructor"
+          src="https://customer-assets.emergentagent.com/job_flexipose-1/artifacts/m3p0m5ll_Home%20Page%20-%20Art%20of%20Yoga.png"
+          alt="Yoga Practice"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-l from-background/20 to-transparent"></div>

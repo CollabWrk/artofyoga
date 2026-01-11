@@ -153,8 +153,8 @@ export default function LoginPage() {
       {/* Right - Image */}
       <div className="hidden lg:block lg:w-1/2 relative">
         <img
-          src="https://images.unsplash.com/photo-1758274538961-fe8f1f24166f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBtZWRpdGF0aW5nJTIwbmF0dXJlJTIwY2FsbXxlbnwwfHx8fDE3NjgxNjMzNDB8MA&ixlib=rb-4.1.0&q=85"
-          alt="Meditation"
+          src="https://customer-assets.emergentagent.com/job_flexipose-1/artifacts/m3p0m5ll_Home%20Page%20-%20Art%20of%20Yoga.png"
+          alt="Yoga Practice"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background/20 to-transparent"></div>

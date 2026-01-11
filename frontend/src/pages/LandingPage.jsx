@@ -5,6 +5,10 @@ import { ArrowRight, Users, Calendar, Wind, Award, ChevronRight } from 'lucide-r
 
 const API_URL = process.env.REACT_APP_BACKEND_URL;
 
+// Logo and background images
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_flexipose-1/artifacts/kj4pdnuo_Home%20Page%20-%20Art%20of%20Yoga.png";
+const HERO_BG_URL = "https://customer-assets.emergentagent.com/job_flexipose-1/artifacts/m3p0m5ll_Home%20Page%20-%20Art%20of%20Yoga.png";
+
 export default function LandingPage() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -64,8 +68,8 @@ export default function LandingPage() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border/40">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="font-serif text-2xl font-semibold text-foreground tracking-tight">
-            FlexiPose
+          <Link to="/" className="flex items-center">
+            <img src={LOGO_URL} alt="Art of Yoga" className="h-10 w-auto" />
           </Link>
           <div className="flex items-center gap-4">
             {user ? (
@@ -95,11 +99,19 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left - Content */}
+      {/* Hero Section with Background Image */}
+      <section className="relative min-h-screen flex items-center">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${HERO_BG_URL})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto px-6 py-32">
+          <div className="max-w-2xl">
+            {/* Content */}
             <div className="space-y-8 animate-fade-in">
               <p className="text-xs font-bold uppercase tracking-widest text-primary">
                 Yoga Instruction Platform
@@ -125,23 +137,13 @@ export default function LandingPage() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="rounded-full border-border hover:bg-accent"
+                  className="rounded-full border-border hover:bg-accent bg-background/50 backdrop-blur-sm"
                   onClick={() => document.getElementById('features').scrollIntoView({ behavior: 'smooth' })}
                   data-testid="learn-more-btn"
                 >
                   Learn More
                 </Button>
               </div>
-            </div>
-
-            {/* Right - Image */}
-            <div className="relative lg:h-[600px] animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              <div className="absolute inset-0 bg-secondary/30 rounded-3xl -rotate-3"></div>
-              <img
-                src="https://images.unsplash.com/photo-1758599879795-536d5f203de9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHx5b2dhJTIwaW5zdHJ1Y3RvciUyMHRlYWNoaW5nJTIwcG9zZSUyMHN0dWRpb3xlbnwwfHx8fDE3NjgxNjMzMzh8MA&ixlib=rb-4.1.0&q=85"
-                alt="Yoga instructor teaching"
-                className="relative w-full h-full object-cover rounded-3xl shadow-hover"
-              />
             </div>
           </div>
         </div>
@@ -207,9 +209,9 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-border/40">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-serif text-xl font-semibold text-foreground">FlexiPose</p>
+          <img src={LOGO_URL} alt="Art of Yoga" className="h-8 w-auto" />
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} FlexiPose. All rights reserved.
+            © {new Date().getFullYear()} Art of Yoga. All rights reserved.
           </p>
         </div>
       </footer>

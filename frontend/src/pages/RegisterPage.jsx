@@ -36,44 +36,39 @@ export default function RegisterPage() {
 
     setLoading(true);
 
-    try {
-      const response = await fetch(`${API_URL}/api/auth/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password,
-          name: formData.name,
-          role: formData.role
-        })
-      });
-
-      // Read as text first to avoid body stream issues
-      const text = await response.text();
-      let data;
-      
-      try {
-        data = JSON.parse(text);
-      } catch (e) {
-        throw new Error('Registration failed - invalid server response');
-      }
-      
-      if (!response.ok) {
-        throw new Error(data?.detail || 'Registration failed');
-      }
-
-      toast.success('Account created successfully!');
-      
-      const routes = { teacher: '/teacher', student: '/student' };
-      navigate(routes[data.role] || '/', { state: { user: data } });
-    } catch (err) {
-      console.error('Registration error:', err);
-      const msg = (err && typeof err.message === 'string') ? err.message : 'Registration failed';
-      toast.error(msg);
-    } finally {
+    // Use XMLHttpRequest to bypass fetch interceptors
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/api/auth/register`, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.withCredentials = true;
+    
+    xhr.onload = function() {
       setLoading(false);
-    }
+      try {
+        const data = JSON.parse(xhr.responseText);
+        if (xhr.status >= 200 && xhr.status < 300) {
+          toast.success('Account created successfully!');
+          const routes = { teacher: '/teacher', student: '/student' };
+          navigate(routes[data.role] || '/', { state: { user: data } });
+        } else {
+          toast.error(data?.detail || 'Registration failed');
+        }
+      } catch (e) {
+        toast.error('Registration failed');
+      }
+    };
+    
+    xhr.onerror = function() {
+      setLoading(false);
+      toast.error('Network error - please try again');
+    };
+    
+    xhr.send(JSON.stringify({
+      email: formData.email,
+      password: formData.password,
+      name: formData.name,
+      role: formData.role
+    }));
   };
 
   const handleGoogleLogin = () => {

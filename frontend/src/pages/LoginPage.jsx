@@ -18,39 +18,34 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
 
-    try {
-      const response = await fetch(`${API_URL}/api/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(formData)
-      });
-
-      // Read as text first to avoid body stream issues
-      const text = await response.text();
-      let data;
-      
-      try {
-        data = JSON.parse(text);
-      } catch (e) {
-        throw new Error('Login failed - invalid server response');
-      }
-      
-      if (!response.ok) {
-        throw new Error(data?.detail || 'Login failed');
-      }
-
-      toast.success('Welcome back!');
-      
-      const routes = { teacher: '/teacher', student: '/student', admin: '/admin' };
-      navigate(routes[data.role] || '/', { state: { user: data } });
-    } catch (err) {
-      console.error('Login error:', err);
-      const msg = (err && typeof err.message === 'string') ? err.message : 'Login failed';
-      toast.error(msg);
-    } finally {
+    // Use XMLHttpRequest to bypass fetch interceptors
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/api/auth/login`, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.withCredentials = true;
+    
+    xhr.onload = function() {
       setLoading(false);
-    }
+      try {
+        const data = JSON.parse(xhr.responseText);
+        if (xhr.status >= 200 && xhr.status < 300) {
+          toast.success('Welcome back!');
+          const routes = { teacher: '/teacher', student: '/student', admin: '/admin' };
+          navigate(routes[data.role] || '/', { state: { user: data } });
+        } else {
+          toast.error(data?.detail || 'Invalid credentials');
+        }
+      } catch (e) {
+        toast.error('Login failed');
+      }
+    };
+    
+    xhr.onerror = function() {
+      setLoading(false);
+      toast.error('Network error - please try again');
+    };
+    
+    xhr.send(JSON.stringify(formData));
   };
 
   const handleGoogleLogin = () => {

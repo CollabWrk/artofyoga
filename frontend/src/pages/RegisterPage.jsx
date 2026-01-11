@@ -49,16 +49,16 @@ export default function RegisterPage() {
         })
       });
 
+      const data = await response.json();
+      
       if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.detail || 'Registration failed');
+        throw new Error(data.detail || 'Registration failed');
       }
 
-      const user = await response.json();
       toast.success('Account created successfully!');
       
       const routes = { teacher: '/teacher', student: '/student' };
-      navigate(routes[user.role] || '/', { state: { user } });
+      navigate(routes[data.role] || '/', { state: { user: data } });
     } catch (error) {
       const errorMessage = error?.message || 'Registration failed';
       toast.error(errorMessage);

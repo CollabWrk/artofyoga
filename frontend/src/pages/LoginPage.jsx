@@ -26,16 +26,16 @@ export default function LoginPage() {
         body: JSON.stringify(formData)
       });
 
+      const data = await response.json();
+      
       if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.detail || 'Login failed');
+        throw new Error(data.detail || 'Login failed');
       }
 
-      const user = await response.json();
       toast.success('Welcome back!');
       
       const routes = { teacher: '/teacher', student: '/student', admin: '/admin' };
-      navigate(routes[user.role] || '/', { state: { user } });
+      navigate(routes[data.role] || '/', { state: { user: data } });
     } catch (error) {
       const errorMessage = error?.message || 'Login failed';
       toast.error(errorMessage);

@@ -49,10 +49,23 @@ export default function RegisterPage() {
         })
       });
 
-      const data = await response.json();
+      // Clone response before reading to avoid "body already read" errors
+      const responseClone = response.clone();
+      let data;
+      
+      try {
+        data = await response.json();
+      } catch (parseError) {
+        // If json parsing fails, try with clone
+        try {
+          data = await responseClone.json();
+        } catch (e) {
+          throw new Error('Registration failed - invalid response');
+        }
+      }
       
       if (!response.ok) {
-        throw new Error(data.detail || 'Registration failed');
+        throw new Error(data?.detail || 'Registration failed');
       }
 
       toast.success('Account created successfully!');
@@ -60,8 +73,8 @@ export default function RegisterPage() {
       const routes = { teacher: '/teacher', student: '/student' };
       navigate(routes[data.role] || '/', { state: { user: data } });
     } catch (error) {
-      const errorMessage = error?.message || 'Registration failed';
-      toast.error(errorMessage);
+      console.error('Registration error:', error);
+      toast.error(String(error?.message || 'Registration failed'));
     } finally {
       setLoading(false);
     }

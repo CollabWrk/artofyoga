@@ -716,8 +716,15 @@ async def create_assignment(data: AssignmentCreate, request: Request):
             "completed_at": None,
             "created_at": now.isoformat()
         }
-        await db.assignments.insert_one(assignment_doc)
-        assignments.append(assignment_doc)
+        await db.assignments.insert_one(assignment_doc.copy())
+        # Return clean version without potential _id
+        assignments.append({
+            "assignment_id": assignment_id,
+            "routine_id": data.routine_id,
+            "routine_type": data.routine_type,
+            "student_id": student_id,
+            "created_at": now.isoformat()
+        })
     
     return {"message": f"Created {len(assignments)} assignments", "assignments": assignments}
 

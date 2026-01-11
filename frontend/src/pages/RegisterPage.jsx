@@ -49,19 +49,14 @@ export default function RegisterPage() {
         })
       });
 
-      // Clone response before reading to avoid "body already read" errors
-      const responseClone = response.clone();
+      // Read as text first to avoid body stream issues
+      const text = await response.text();
       let data;
       
       try {
-        data = await response.json();
-      } catch (parseError) {
-        // If json parsing fails, try with clone
-        try {
-          data = await responseClone.json();
-        } catch (e) {
-          throw new Error('Registration failed - invalid response');
-        }
+        data = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Registration failed - invalid server response');
       }
       
       if (!response.ok) {
@@ -72,9 +67,10 @@ export default function RegisterPage() {
       
       const routes = { teacher: '/teacher', student: '/student' };
       navigate(routes[data.role] || '/', { state: { user: data } });
-    } catch (error) {
-      console.error('Registration error:', error);
-      toast.error(String(error?.message || 'Registration failed'));
+    } catch (err) {
+      console.error('Registration error:', err);
+      const msg = (err && typeof err.message === 'string') ? err.message : 'Registration failed';
+      toast.error(msg);
     } finally {
       setLoading(false);
     }

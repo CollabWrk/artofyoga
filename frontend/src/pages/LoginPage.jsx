@@ -26,18 +26,14 @@ export default function LoginPage() {
         body: JSON.stringify(formData)
       });
 
-      // Clone response before reading to avoid "body already read" errors
-      const responseClone = response.clone();
+      // Read as text first to avoid body stream issues
+      const text = await response.text();
       let data;
       
       try {
-        data = await response.json();
-      } catch (parseError) {
-        try {
-          data = await responseClone.json();
-        } catch (e) {
-          throw new Error('Login failed - invalid response');
-        }
+        data = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Login failed - invalid server response');
       }
       
       if (!response.ok) {
@@ -48,9 +44,10 @@ export default function LoginPage() {
       
       const routes = { teacher: '/teacher', student: '/student', admin: '/admin' };
       navigate(routes[data.role] || '/', { state: { user: data } });
-    } catch (error) {
-      console.error('Login error:', error);
-      toast.error(String(error?.message || 'Login failed'));
+    } catch (err) {
+      console.error('Login error:', err);
+      const msg = (err && typeof err.message === 'string') ? err.message : 'Login failed';
+      toast.error(msg);
     } finally {
       setLoading(false);
     }

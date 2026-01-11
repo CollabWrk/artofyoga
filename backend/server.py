@@ -614,7 +614,11 @@ async def create_breathing_routine(data: BreathingRoutineCreate, request: Reques
     }
     await db.breathing_routines.insert_one(routine_doc)
     
-    return {**routine_doc, "created_at": now, "updated_at": now}
+    # Return without MongoDB _id field
+    response_doc = {k: v for k, v in routine_doc.items() if k != '_id'}
+    response_doc["created_at"] = now
+    response_doc["updated_at"] = now
+    return response_doc
 
 @api_router.get("/routines/breathing")
 async def list_breathing_routines(request: Request):

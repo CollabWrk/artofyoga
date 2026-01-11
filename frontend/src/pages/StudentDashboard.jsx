@@ -106,7 +106,7 @@ export default function StudentDashboard() {
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border/40">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center">
-            <img src="https://customer-assets.emergentagent.com/job_flexipose-1/artifacts/kj4pdnuo_Home%20Page%20-%20Art%20of%20Yoga.png" alt="Art of Yoga" className="h-8 w-auto" />
+            <img src="https://customer-assets.emergentagent.com/job_flexipose-1/artifacts/kj4pdnuo_Home%20Page%20-%20Art%20of%20Yoga.png" alt="Art of Yoga" className="h-8 w-auto invert" />
           </Link>
           
           <nav className="hidden md:flex items-center gap-6">

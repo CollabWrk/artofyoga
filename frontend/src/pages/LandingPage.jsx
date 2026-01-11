@@ -209,7 +209,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-border/40">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <img src={LOGO_URL} alt="Art of Yoga" className="h-8 w-auto" />
+          <img src={LOGO_URL} alt="Art of Yoga" className="h-8 w-auto invert" />
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Art of Yoga. All rights reserved.
           </p>

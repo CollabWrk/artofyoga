@@ -108,35 +108,43 @@ export default function AssignmentsPage() {
     }
 
     setAssigning(true);
-    try {
-      const res = await fetch(`${API_URL}/api/assignments`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          routine_id: selectedRoutine,
-          routine_type: selectedRoutineType,
-          student_ids: selectedStudents,
-          notes: assignmentNotes || null
-        })
-      });
-
-      if (res.ok) {
-        toast.success('Routine assigned successfully!');
-        setDialogOpen(false);
-        setSelectedRoutine('');
-        setSelectedStudents([]);
-        setAssignmentNotes('');
-        fetchData();
-      } else {
-        const error = await res.json();
-        toast.error(error.detail || 'Failed to assign routine');
-      }
-    } catch (error) {
-      toast.error('Failed to assign routine');
-    } finally {
+    
+    // Use XMLHttpRequest to bypass fetch interceptors
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_URL}/api/assignments`, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.withCredentials = true;
+    
+    xhr.onload = function() {
       setAssigning(false);
-    }
+      try {
+        const data = JSON.parse(xhr.responseText);
+        if (xhr.status >= 200 && xhr.status < 300) {
+          toast.success('Routine assigned successfully!');
+          setDialogOpen(false);
+          setSelectedRoutine('');
+          setSelectedStudents([]);
+          setAssignmentNotes('');
+          fetchData();
+        } else {
+          toast.error(data?.detail || 'Failed to assign routine');
+        }
+      } catch (e) {
+        toast.error('Failed to assign routine');
+      }
+    };
+    
+    xhr.onerror = function() {
+      setAssigning(false);
+      toast.error('Network error - please try again');
+    };
+    
+    xhr.send(JSON.stringify({
+      routine_id: selectedRoutine,
+      routine_type: selectedRoutineType,
+      student_ids: selectedStudents,
+      notes: assignmentNotes || null
+    }));
   };
 
   const toggleStudentSelection = (studentId) => {

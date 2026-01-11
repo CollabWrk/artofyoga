@@ -281,7 +281,7 @@ class FlexiPoseAPITester:
             200
         )
         if success:
-            self.session_token = None
+            self.session.cookies.clear()  # Clear session cookies
             self.user_data = None
         return success
 

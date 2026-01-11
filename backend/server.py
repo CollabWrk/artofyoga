@@ -256,7 +256,7 @@ async def register(data: UserCreate, response: Response):
         "picture": None,
         "created_at": now.isoformat()
     }
-    await db.users.insert_one(user_doc)
+    await db.users.insert_one(user_doc.copy())
     
     # Create profile based on role
     if data.role == "teacher":

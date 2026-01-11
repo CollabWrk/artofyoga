@@ -188,7 +188,7 @@ export default function LandingPage() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="bg-card rounded-3xl border border-border/50 p-12 md:p-16 shadow-card">
             <h2 className="font-serif text-4xl sm:text-5xl font-medium text-foreground tracking-tight mb-6">
-              Ready to Transform<br />Your Practice?
+              Ready to Begin Your<br />Yoga Journey?
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
               Join thousands of students and teachers building meaningful yoga connections.

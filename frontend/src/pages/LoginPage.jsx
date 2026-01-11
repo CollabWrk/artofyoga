@@ -37,7 +37,8 @@ export default function LoginPage() {
       const routes = { teacher: '/teacher', student: '/student', admin: '/admin' };
       navigate(routes[user.role] || '/', { state: { user } });
     } catch (error) {
-      toast.error(error.message);
+      const errorMessage = error?.message || 'Login failed';
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }

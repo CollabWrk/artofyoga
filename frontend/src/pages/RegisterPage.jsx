@@ -60,7 +60,8 @@ export default function RegisterPage() {
       const routes = { teacher: '/teacher', student: '/student' };
       navigate(routes[user.role] || '/', { state: { user } });
     } catch (error) {
-      toast.error(error.message);
+      const errorMessage = error?.message || 'Registration failed';
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
     }

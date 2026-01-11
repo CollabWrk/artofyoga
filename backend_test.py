@@ -8,7 +8,7 @@ from datetime import datetime
 class FlexiPoseAPITester:
     def __init__(self, base_url="https://flexipose-1.preview.emergentagent.com"):
         self.base_url = base_url
-        self.session_token = None
+        self.session = requests.Session()  # Use session to handle cookies automatically
         self.user_data = None
         self.tests_run = 0
         self.tests_passed = 0
